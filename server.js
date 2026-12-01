@@ -41,8 +41,10 @@ app.use(async (req, res, next) => {
     try {
       req.activeUser = await Token.verify(token);
     } catch (e) {
-      console.log(e);
-      throw new Error(e);
+      // Invalid or expired token: continue as a guest. Throwing here left the
+      // request hanging (Express 4 does not catch errors from async middleware);
+      // resolvers that need a user already reject guests.
+      req.activeUser = null;
     }
   }
   next();
