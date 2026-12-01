@@ -6,7 +6,7 @@
 
 `yarn install` or `npm install`
 
-After making the necessary arrangements in the .env file.
+Copy `.env.example` to `.env` and fill in `DB_URI`, `PORT` and `SECRET_KEY`.
 
 `yarn start`
 
@@ -132,7 +132,7 @@ mutation($data: createUserInput!) {
 {
   "data": {
     "register": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjN2M4ZjVjNDVmZjY1MTU4MGVmZDJlOSIsInVzZXJuYW1lIjoiZnVya2FuY2VsaWsiLCJpYXQiOjE1NTE2NjcwMzYsImV4cCI6MTU1MTY3MDYzNn0.M2nLNcSxMJD8otu0iTZN2QxWkUemXAP5-NgR5iZqSoU"
+      "token": "<JWT>"
     }
   }
 }
@@ -164,7 +164,7 @@ mutation($data: loginUserInput) {
 {
   "data": {
     "login": {
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjN2MxMWY4NjA2YjBhMDg4OWYwNGE0NCIsInVzZXJuYW1lIjoiZnVya2FuIiwiaWF0IjoxNTUxNjY2NjY0LCJleHAiOjE1NTE2NzAyNjR9.COw0Uektgtk0jGEY1OsedQEx7sU5PI-lFjoSsW_8k9A"
+      "token": "<JWT>"
     }
   }
 }
@@ -200,7 +200,7 @@ mutation($data: createPostInput!) {
 **HTTP HEADERS**
 
 ```
-{"Authorization":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjN2MxMWY4NjA2YjBhMDg4OWYwNGE0NCIsInVzZXJuYW1lIjoiZnVya2FuIiwiaWF0IjoxNTUxNjY2NjY0LCJleHAiOjE1NTE2NzAyNjR9.COw0Uektgtk0jGEY1OsedQEx7sU5PI-lFjoSsW_8k9A"}
+{"Authorization":"<JWT from register or login>"}
 ```
 
 **Result**
@@ -218,3 +218,21 @@ mutation($data: createPostInput!) {
   }
 }
 ```
+
+---
+
+## Architecture family
+
+From 2018 to 2020 I built websites on a GraphQL API + React admin panel architecture and kept reworking it. These repositories are the versions that ended up on GitHub:
+
+| Year | Repository | Role | Key technology |
+| --- | --- | --- | --- |
+| 2018 | [cms](https://github.com/furkancelik/cms) | Admin panel (CMS start) | React 16, MobX 4, AdminLTE 2 |
+| 2019 | [graphql-boilerplate](https://github.com/furkancelik/graphql-boilerplate) | API boilerplate | Apollo Server (Express), Mongoose, bcrypt, JWT |
+| 2019 | [react-admin-v0.1](https://github.com/furkancelik/react-admin-v0.1) | Admin panel | AdminLTE 3, Apollo Client hooks, JWT login |
+| 2020 | [graphql-dataloader](https://github.com/furkancelik/graphql-dataloader) | Experiment | MongoDB driver, DataLoader, N+1 query logging |
+| 2020 | [gql-api](https://github.com/furkancelik/gql-api) | API | PostgreSQL, DataLoader, JWT, schema merging |
+| 2020 | [graphql-api-mongodb](https://github.com/furkancelik/graphql-api-mongodb) | API | Mongoose, DataLoader, JWT, file uploads |
+| 2020 | [react-admin](https://github.com/furkancelik/react-admin) | Admin panel | Apollo Client, React Bootstrap, file manager |
+
+This boilerplate is the 2019 base of the family: `graphql-dataloader` reuses its skeleton, the API side continues in `gql-api` and `graphql-api-mongodb`, and `react-admin` is the admin panel for the latter.
